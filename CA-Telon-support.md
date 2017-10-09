@@ -1,6 +1,19 @@
+# Description
+
 This extension excludes COBOL quality rules violations that are part of TELON generated code.
 
-Only COBOL quality rule violation that is part of a non generated code block will be kept:
+# In what situation should you install this extension?
+
+When you have CA-Telon cobol code.
+
+# CAST AIP compatibility
+
+All from 7.3.4
+
+# What results can you expect?
+
+COBOL quality rule violation that is part of generated code will be discarded, keeping only the violations from the user code.
+User code is detected by this pattern:
 
 	000006       *TELON--------------------------------------------------------------
 	000007       *                                               ! COPY REMARKS     !
@@ -15,8 +28,7 @@ Only COBOL quality rule violation that is part of a non generated code block wil
 	
 	000057       *----------------------------------------------! END REMARKS    ----
 
-
-This only applies to COBOL quality rules with bookmarks so:
+The following list of quality rules are concerned:
 
 * Avoid using HANDLE CONDITION
 * Avoid using IGNORE CONDITION
